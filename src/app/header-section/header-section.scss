@@ -1,0 +1,90 @@
+.header-section {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.5rem 1rem;
+	background: red;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header-left .company-logo {
+	height: 40px;
+	width: auto;
+}
+
+.header-right {
+	display: flex;
+	align-items: center;
+	gap: 1.2rem;
+}
+
+.profile-info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	margin-right: 0.5rem;
+}
+
+.profile-name {
+	font-weight: 600;
+	color: white;
+	font-size: 14px;
+}
+
+.profile-role {
+	font-size: 12px;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.icon img {
+	height: 28px;
+	width: 28px;
+	cursor: pointer;
+	transition: transform 0.2s;
+}
+
+.icon img:hover {
+	transform: scale(1.1);
+}
+
+.icon.notification {
+	position: relative;
+}
+
+.notification-badge {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	background: #ff4444;
+	color: white;
+	border-radius: 50%;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: bold;
+	border: 2px solid white;
+}
+
+@media (max-width: 600px) {
+	.header-section {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 0.5rem;
+	}
+	.header-left {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 0.5rem;
+	}
+	.header-right {
+		justify-content: center;
+		gap: 0.8rem;
+	}
+	.icon img {
+		height: 24px;
+		width: 24px;
+	}
+}
