@@ -1,0 +1,121 @@
+<section class="content-section">
+	<div class="content-container">
+		<div class="search-row">
+			<h2>Search</h2>
+			<div class="search-input-wrap">
+				<input type="text" [(ngModel)]="searchQuery" placeholder="Search" class="search-input" />
+			</div>
+		</div>
+
+		<div class="applied-filters static">
+			<strong>Applied Filters:</strong>
+			<div class="chips">
+				<span class="chip">e-Voucher <button class="chip-remove" aria-hidden="true">✕</button></span>
+				<span class="chip">Clear Filters <button class="chip-remove" aria-hidden="true">✕</button></span>
+			</div>
+		</div>
+
+		<div class="content-grid">
+			<aside class="left-col">
+				<div class="categories">
+					<h3>Categories</h3>
+					<ul class="category-list">
+						<li class="category-card selected">
+							<div class="cat-left">
+								<span class="caret">▾</span>
+								<span class="cat-name">e-Voucher</span>
+							</div>
+							<div class="cat-right">
+								<span class="check-dot">✓</span>
+							</div>
+						</li>
+						<li class="category-card">
+							<div class="cat-left">
+								<span class="caret">▾</span>
+								<span class="cat-name">Products</span>
+							</div>
+							<div class="cat-right">
+								<span class="check-dot empty">○</span>
+							</div>
+						</li>
+						<li class="category-card">
+							<div class="cat-left">
+								<span class="caret">▾</span>
+								<span class="cat-name">Evergreen</span>
+							</div>
+							<div class="cat-right">
+								<span class="check-dot empty">○</span>
+							</div>
+						</li>
+						<li class="category-card">
+							<div class="cat-left">
+								<span class="caret">▾</span>
+								<span class="cat-name">Fashion & Retail</span>
+							</div>
+							<div class="cat-right">
+								<span class="check-dot empty">○</span>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</aside>
+
+			<main class="right-col">
+				<div class="results-header">
+					<div class="results-count">{{ filteredItems.length }} results found</div>
+					<button class="sort-btn" (click)="openSort()">Sort</button>
+				</div>
+
+				<div class="items-grid">
+					@for (item of filteredItems; track item.pk) {
+						<div class="card">
+							<div class="card-media">
+								<img [src]="item.display_img_url || 'company-logo.webp'" [alt]="item.name" />
+								@if (item.quantity === 0) {
+									<span class="out-badge">Out of stock</span>
+								}
+								@if (item.quantity != null && item.quantity <= item.low_quantity) {
+									<span class="high-demand">
+										ON High Demand
+										<small class="high-demand-count">(Only {{ item.quantity }} rewards left)</small>
+									</span>
+								}
+							</div>
+							<div class="card-body">
+								<h4 class="card-title">{{ item.name }}</h4>
+								<p class="points">{{ item.points }} Points</p>
+								@if (item.valid_until) {
+									<p class="valid">Valid Until {{ item.valid_until | date:'dd-MM-yyyy' }}</p>
+								}
+								<p class="qty">Quantity: {{ item.quantity }}</p>
+							</div>
+						</div>
+					}
+				</div>
+			</main>
+		</div>
+
+		@if (sortModalOpen) {
+		<div class="sort-modal-overlay" (click)="closeSort()">
+			<div class="sort-modal" (click)="$event.stopPropagation()">
+				<div class="sort-modal-header">
+					<span class="title">Filter By</span>
+					<button class="reset-link" (click)="resetSort($event)">Reset All</button>
+				</div>
+				<div class="sort-modal-body">
+					<div>
+						<h4 class="sort">Sort</h4>
+						<div class="sort-options">
+							<button type="button" class="sort-option" [class.active]="sortOption==='az'"
+								(click)="selectSort('az')">A to Z</button>
+							<button type="button" class="sort-option" [class.active]="sortOption==='za'"
+								(click)="selectSort('za')">Z to A</button>
+						</div>
+					</div>
+				</div>
+				<div class="sort-modal-footer">
+					<button class="apply-btn" (click)="applySort()">Apply</button>
+				</div>
+			</div>
+		</div>
+		}

@@ -26,11 +26,11 @@ app-root {
 	min-height: 100vh;
 }
 
-.app-main {
-	flex: 1 0 auto;
-	display: block;
-}
-
 .app-footer {
 	flex-shrink: 0;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  display: block;
 }
